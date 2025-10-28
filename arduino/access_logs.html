@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Access Logs</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+th { background-color: #f4f4f4; }
+tr:nth-child(even) { background-color: #f9f9f9; }
+.grant { color: green; font-weight: bold; }
+.deny { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Access Logs</h1>
+<table>
+<tr>
+<th>ID</th>
+<th>UID</th>
+<th>Name</th>
+<th>Allowed</th>
+<th>Timestamp</th>
+</tr>
+
+<tr>
+<td>260</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-28 16:23:49</td>
+</tr>
+
+<tr>
+<td>259</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-28 16:23:45</td>
+</tr>
+
+<tr>
+<td>258</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-28 16:23:37</td>
+</tr>
+
+<tr>
+<td>257</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:23:31</td>
+</tr>
+
+<tr>
+<td>256</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:23:21</td>
+</tr>
+
+<tr>
+<td>255</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:23:17</td>
+</tr>
+
+<tr>
+<td>254</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:23:09</td>
+</tr>
+
+<tr>
+<td>253</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:23:05</td>
+</tr>
+
+<tr>
+<td>252</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-28 16:20:17</td>
+</tr>
+
+<tr>
+<td>251</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:20:14</td>
+</tr>
+
+<tr>
+<td>250</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:19:38</td>
+</tr>
+
+<tr>
+<td>249</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-28 16:19:35</td>
+</tr>
+
+<tr>
+<td>248</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-28 16:19:32</td>
+</tr>
+
+<tr>
+<td>247</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-28 16:19:28</td>
+</tr>
+
+<tr>
+<td>246</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:48:20</td>
+</tr>
+
+<tr>
+<td>245</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:48:16</td>
+</tr>
+
+<tr>
+<td>244</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:48:09</td>
+</tr>
+
+<tr>
+<td>243</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:47:20</td>
+</tr>
+
+<tr>
+<td>242</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:47:17</td>
+</tr>
+
+<tr>
+<td>241</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:47:13</td>
+</tr>
+
+<tr>
+<td>240</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:47:07</td>
+</tr>
+
+<tr>
+<td>239</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:47:03</td>
+</tr>
+
+<tr>
+<td>238</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:45:02</td>
+</tr>
+
+<tr>
+<td>237</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:44:26</td>
+</tr>
+
+<tr>
+<td>236</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:41:44</td>
+</tr>
+
+<tr>
+<td>235</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:39:56</td>
+</tr>
+
+<tr>
+<td>234</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:39:49</td>
+</tr>
+
+<tr>
+<td>233</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:39:09</td>
+</tr>
+
+<tr>
+<td>232</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:37:39</td>
+</tr>
+
+<tr>
+<td>231</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:37:35</td>
+</tr>
+
+<tr>
+<td>230</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:37:21</td>
+</tr>
+
+<tr>
+<td>229</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:37:05</td>
+</tr>
+
+<tr>
+<td>228</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:36:51</td>
+</tr>
+
+<tr>
+<td>227</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:36:36</td>
+</tr>
+
+<tr>
+<td>226</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:36:18</td>
+</tr>
+
+<tr>
+<td>225</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:36:11</td>
+</tr>
+
+<tr>
+<td>224</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:35:56</td>
+</tr>
+
+<tr>
+<td>223</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:35:46</td>
+</tr>
+
+<tr>
+<td>222</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:35:41</td>
+</tr>
+
+<tr>
+<td>221</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 13:34:30</td>
+</tr>
+
+<tr>
+<td>220</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 13:34:27</td>
+</tr>
+
+<tr>
+<td>219</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 02:32:51</td>
+</tr>
+
+<tr>
+<td>218</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 02:32:46</td>
+</tr>
+
+<tr>
+<td>217</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 02:32:34</td>
+</tr>
+
+<tr>
+<td>216</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 02:32:31</td>
+</tr>
+
+<tr>
+<td>215</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 02:32:27</td>
+</tr>
+
+<tr>
+<td>214</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 02:32:21</td>
+</tr>
+
+<tr>
+<td>213</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 02:31:51</td>
+</tr>
+
+<tr>
+<td>212</td>
+<td>FC:EA:D5:05</td>
+<td>White card</td>
+<td class="grant">GRANT</td>
+<td>2025-10-26 02:31:46</td>
+</tr>
+
+<tr>
+<td>211</td>
+<td>75:4E:A9:04</td>
+<td>Blue card</td>
+<td class="deny">DENY</td>
+<td>2025-10-26 02:30:32</td>
+</tr>
+
+</table>
+</body>
+</html>

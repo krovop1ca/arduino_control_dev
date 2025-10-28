@@ -1,0 +1,92 @@
+#include <SPI.h>
+#include <MFRC522.h>
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+#define SS_PIN 10
+#define RST_PIN 9
+
+MFRC522 rfid(SS_PIN, RST_PIN);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+String lastUID = "";
+unsigned long lastHandledMillis = 0;
+const unsigned long TIMEOUT_MS = 3000; // обязательный таймаут после считывания
+bool showingWait = true;               // экран WAIT или результат
+
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  rfid.PCD_Init();
+
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0,0);
+  lcd.print("WAIT...");
+}
+
+void loop() {
+  unsigned long currentMillis = millis();
+
+  // Если прошло TIMEOUT_MS после последнего сканирования — показываем "WAIT..."
+  if (lastHandledMillis != 0 && currentMillis - lastHandledMillis >= TIMEOUT_MS) {
+    if (!showingWait) {
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("WAIT...");
+      showingWait = true;
+      lastUID = ""; // можно снова принимать любую карту
+    }
+  }
+
+  // Проверяем наличие новой карты
+  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial())
+    return;
+
+  // Если таймаут после последнего сканирования еще не прошёл — игнорируем карту
+  if (currentMillis - lastHandledMillis < TIMEOUT_MS)
+    return;
+
+  // Формируем UID
+  String uid = "";
+  for (byte i = 0; i < rfid.uid.size; i++) {
+    if (rfid.uid.uidByte[i] < 0x10) uid += "0";
+    uid += String(rfid.uid.uidByte[i], HEX);
+    if (i < rfid.uid.size - 1) uid += ":";
+  }
+  uid.toUpperCase();
+
+  lastUID = uid;
+  lastHandledMillis = currentMillis;  // помечаем время последнего сканирования
+
+  // Отправляем UID на сервер
+  Serial.println(uid);
+
+  // Ждём ответ сервера (1 = GRANT, 0 = DENY), таймаут 3 сек
+  String response = "";
+  unsigned long start = millis();
+  while (millis() - start < TIMEOUT_MS) {
+    if (Serial.available()) {
+      response = Serial.readStringUntil('\n');
+      response.trim();
+      if (response.length() > 0) break;
+    }
+    delay(10);
+  }
+
+  // Показываем результат на LCD
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("UID:");
+  lcd.setCursor(0,1);
+  if (response == "1") {
+    lcd.print("ACCESS GRANT");
+  } else if (response == "0") {
+    lcd.print("ACCESS DENY");
+  } else {
+    lcd.print("No response");
+  }
+
+  showingWait = false; // экран сейчас показывает результат
+  rfid.PICC_HaltA();
+}
